@@ -335,11 +335,6 @@ img {
   background: #0b6b3c;
 }
 
-:focus-visible {
-  outline: 2px solid rgba(11, 107, 60, 0.55);
-  outline-offset: 2px;
-}
-
 main {
   width: 100%;
   margin: 0 auto;
@@ -384,12 +379,6 @@ main > section:first-child {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-}
-
-@supports (-webkit-touch-callout: none) {
-  .hero {
-    background-attachment: scroll;
-  }
 }
 
 .hero-overlay {
@@ -1244,23 +1233,6 @@ td:first-child {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .reveal,
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .product-unified.reveal.visible {

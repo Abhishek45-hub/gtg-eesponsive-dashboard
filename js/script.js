@@ -42,15 +42,6 @@ const doubleFreeBottles = document.getElementById("doubleFreeBottles");
 const cartNote = document.getElementById("cartNote");
 const toast = document.getElementById("toast");
 
-function createProductImage(src, alt, loading = "lazy") {
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = alt;
-  img.loading = loading;
-  img.decoding = "async";
-  return img;
-}
-
 function renderGallery() {
   thumbGrid.innerHTML = "";
   galleryDots.innerHTML = "";
@@ -59,8 +50,7 @@ function renderGallery() {
     const thumbBtn = document.createElement("button");
     thumbBtn.type = "button";
     thumbBtn.className = index === activeImageIndex ? "active" : "";
-    const thumbImg = createProductImage(src, `Product thumbnail ${index + 1}`);
-    thumbBtn.appendChild(thumbImg);
+    thumbBtn.innerHTML = `<img src="${src}" alt="Product thumbnail ${index + 1}">`;
     thumbBtn.addEventListener("click", () => setMainImage(index));
     thumbGrid.appendChild(thumbBtn);
 
@@ -113,8 +103,7 @@ function renderSingleFragrances() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `fragrance ${item.name === activeSingleFragrance.name ? "active" : ""}`;
-    button.innerHTML = `<small>${item.name}</small>`;
-    button.appendChild(createProductImage(item.image, `${item.name} fragrance`));
+    button.innerHTML = `<small>${item.name}</small><img src="${item.image}" alt="${item.name} fragrance">`;
     button.addEventListener("click", () => {
       activeSingleFragrance = item;
       monthlyBottle.src = item.image;
@@ -123,7 +112,9 @@ function renderSingleFragrances() {
     });
     fragranceList.appendChild(button);
 
-    const mini = createProductImage(item.image, `${item.name} sample bottle`);
+    const mini = document.createElement("img");
+    mini.src = item.image;
+    mini.alt = `${item.name} sample bottle`;
     freeBottles.appendChild(mini);
   });
 }
@@ -141,8 +132,8 @@ function renderDoubleOptions(container, selectedFragrance, onSelect) {
         <input type="radio" ${checked} tabindex="-1" aria-hidden="true" />
         <small>${item.name}</small>
       </div>
+      <img src="${item.image}" alt="${item.name} fragrance">
     `;
-    button.appendChild(createProductImage(item.image, `${item.name} fragrance`));
     button.addEventListener("click", () => onSelect(item));
     container.appendChild(button);
   });
@@ -153,12 +144,16 @@ function renderDoubleIncluded() {
   doubleFreeBottles.innerHTML = "";
 
   [activeDoubleFragranceOne, activeDoubleFragranceTwo].forEach((item) => {
-    const bottle = createProductImage(item.image, `${item.name} monthly bottle`);
+    const bottle = document.createElement("img");
+    bottle.src = item.image;
+    bottle.alt = `${item.name} monthly bottle`;
     doubleMonthlyBottles.appendChild(bottle);
   });
 
   fragrances.forEach((item) => {
-    const mini = createProductImage(item.image, `${item.name} sample bottle`);
+    const mini = document.createElement("img");
+    mini.src = item.image;
+    mini.alt = `${item.name} sample bottle`;
     doubleFreeBottles.appendChild(mini);
   });
 }
@@ -420,11 +415,6 @@ function setupNewsletter() {
 }
 
 function setupRevealAnimation() {
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
-    return;
-  }
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
