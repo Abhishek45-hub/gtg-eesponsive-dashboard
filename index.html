@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GTG Perfumes - premium fragrance subscriptions with single and double plans." />
   <title>GTG Perfumes</title>
+  <link rel="preload" as="image" href="./assets/12fac48c6538ab6d7d8141a165d9e6b51676f545.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +18,7 @@
       <header class="topbar">
         <a class="brand" href="#home">GTG</a>
 
-        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span><span></span>
         </button>
 
@@ -61,7 +63,7 @@
     <section class="product-unified reveal" id="shop">
       <div class="gallery">
         <div class="gallery-main">
-          <img id="mainProductImage" src="./assets/a206a3992f8dd3b83e58b96d68af3ba37d448aff.png" alt="Main product" />
+          <img id="mainProductImage" src="./assets/a206a3992f8dd3b83e58b96d68af3ba37d448aff.png" alt="Main product" loading="eager" decoding="async" />
           <button class="gallery-nav prev" type="button" data-dir="-1" aria-label="Previous image">&#8592;</button>
           <button class="gallery-nav next" type="button" data-dir="1" aria-label="Next image">&#8594;</button>
           <div class="dots" id="galleryDots"></div>
@@ -92,7 +94,7 @@
             <div class="included-grid">
               <div class="box">
                 <h4>Every 30 Days</h4>
-                <img id="monthlyBottle" src="./assets/a206a3992f8dd3b83e58b96d68af3ba37d448aff.png" alt="Monthly bottle" />
+                <img id="monthlyBottle" src="./assets/a206a3992f8dd3b83e58b96d68af3ba37d448aff.png" alt="Monthly bottle" loading="lazy" decoding="async" />
               </div>
               <div class="box">
                 <h4>One Time <span>(Free)</span></h4>
@@ -146,9 +148,28 @@
               </ul>
             </div>
           </div>
+
+          <label class="plan-row" data-plan="triple">
+            <input type="radio" name="plan" value="triple" />
+            <span>One Time Purchase</span>
+            <b id="triplePrice">$129.99</b>
+            <em>$180</em>
+          </label>
+
+          <div class="plan-details" data-plan-content="triple">
+            <div class="included">
+              <p>What's Included:</p>
+              <ul>
+                <li>1 bottle shipped one time</li>
+                <li>Choose any one fragrance</li>
+                <li>Standard shipping</li>
+                <li>28-day money-back guarantee</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <button class="btn cart" id="addToCart">Add to Cart</button>
+        <a class="btn cart" id="addToCartLink" href="https://example.com/cart?plan=single&fragrance=original" target="_blank" rel="noopener noreferrer">Add to Cart</a>
         <p class="cart-note" id="cartNote">Select a fragrance and plan to continue.</p>
       </article>
     </section>
@@ -199,15 +220,15 @@
       </div>
 
       <div class="collection-media">
-        <img src="./assets/60a31355ad8d95a8a0b6a7d8d5cbfff286a9dbe8.jpg" alt="Dummy fragrance lifestyle" />
+        <img src="./assets/60a31355ad8d95a8a0b6a7d8d5cbfff286a9dbe8.jpg" alt="Dummy fragrance lifestyle" loading="lazy" decoding="async" />
       </div>
     </section>
 
     <section class="percent-strip reveal">
-      <div><strong>84%</strong><p>users reported all-day freshness</p></div>
-      <div><strong>78%</strong><p>noticed stronger projection in 7 days</p></div>
-      <div><strong>89%</strong><p>felt better scent layering with GTG</p></div>
-      <div><strong>90%</strong><p>would recommend to a friend</p></div>
+      <div><strong class="percent-value" data-target="84">0%</strong><p>users reported all-day freshness</p></div>
+      <div><strong class="percent-value" data-target="78">0%</strong><p>noticed stronger projection in 7 days</p></div>
+      <div><strong class="percent-value" data-target="89">0%</strong><p>felt better scent layering with GTG</p></div>
+      <div><strong class="percent-value" data-target="90">0%</strong><p>would recommend to a friend</p></div>
     </section>
 
     <section class="comparison reveal" id="blog">
@@ -243,25 +264,25 @@
               <th>Qualities</th>
               <th class="winner">
                 <div class="winner-head">
-                  <img class="winner-thumb" src="./assets/c3e9ef76a963cfb379652f97bdc0b7144a6e9317.jpg" alt="GTG product placeholder" />
+                  <img class="winner-thumb" src="./assets/c3e9ef76a963cfb379652f97bdc0b7144a6e9317.jpg" alt="GTG product placeholder" loading="lazy" decoding="async" />
                   <span>GTG</span>
                 </div>
               </th>
               <th>
                 <div class="winner-head">
-                  <img class="winner-thumb" src="./assets/f7d2a29c6a0c7e783b9b54e2b2dd33f72b786b44.jpg" alt="Arose product placeholder" />
+                  <img class="winner-thumb" src="./assets/f7d2a29c6a0c7e783b9b54e2b2dd33f72b786b44.jpg" alt="Arose product placeholder" loading="lazy" decoding="async" />
                   <span>Arose</span>
                 </div>
               </th>
               <th>
                 <div class="winner-head">
-                  <img class="winner-thumb" src="./assets/0f17cfd29207b586b6636514f0a6a41abb0984fd.jpg" alt="Bella product placeholder" />
+                  <img class="winner-thumb" src="./assets/0f17cfd29207b586b6636514f0a6a41abb0984fd.jpg" alt="Bella product placeholder" loading="lazy" decoding="async" />
                   <span>Bella</span>
                 </div>
               </th>
               <th>
                 <div class="winner-head">
-                  <img class="winner-thumb" src="./assets/aed0e9a718e6863cb177edc099de63dbd908eb05.jpg" alt="Daisies product placeholder" />
+                  <img class="winner-thumb" src="./assets/aed0e9a718e6863cb177edc099de63dbd908eb05.jpg" alt="Daisies product placeholder" loading="lazy" decoding="async" />
                   <span>Daisies</span>
                 </div>
               </th>

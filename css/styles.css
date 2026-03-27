@@ -335,6 +335,11 @@ img {
   background: #0b6b3c;
 }
 
+:focus-visible {
+  outline: 2px solid rgba(11, 107, 60, 0.55);
+  outline-offset: 2px;
+}
+
 main {
   width: 100%;
   margin: 0 auto;
@@ -379,6 +384,12 @@ main > section:first-child {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .hero {
+    background-attachment: scroll;
+  }
 }
 
 .hero-overlay {
@@ -590,6 +601,9 @@ main > section:first-child {
   height: 7px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.7);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 .dot.active {
@@ -1235,6 +1249,23 @@ td:first-child {
   transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .product-unified.reveal.visible {
   background-color: transparent;
   border-color: transparent;
@@ -1253,6 +1284,34 @@ td:first-child {
   .product-unified,
   .collection {
     grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    grid-template-columns: auto auto auto;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+    justify-self: center;
+  }
+
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    flex-direction: column;
+    background: #f4faf5;
+    border-bottom: 1px solid #d4ddd5;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .nav.open {
+    display: flex;
   }
 
   .product-unified {
@@ -1315,38 +1374,10 @@ td:first-child {
     --hero-image-contrast: 1.08;
   }
 
-  .topbar {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    grid-template-columns: auto auto auto;
-  }
-
-  .menu-toggle {
-    display: inline-block;
-    justify-self: center;
-  }
-
   .search-panel {
     right: 0;
     top: calc(100% + 0.45rem);
     width: min(94vw, 320px);
-  }
-
-  .nav {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    display: none;
-    flex-direction: column;
-    background: #f4faf5;
-    border-bottom: 1px solid #d4ddd5;
-    padding: 0.9rem 1.1rem;
-  }
-
-  .nav.open {
-    display: flex;
   }
 
   .hero-content {

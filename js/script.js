@@ -19,7 +19,8 @@ const fragrances = [
 
 const plans = {
   single: 99.99,
-  double: 169.99
+  double: 169.99,
+  triple: 129.99
 };
 
 let activeImageIndex = 0;
@@ -40,7 +41,35 @@ const freeBottles = document.getElementById("freeBottles");
 const doubleMonthlyBottles = document.getElementById("doubleMonthlyBottles");
 const doubleFreeBottles = document.getElementById("doubleFreeBottles");
 const cartNote = document.getElementById("cartNote");
+const addToCartLink = document.getElementById("addToCartLink");
 const toast = document.getElementById("toast");
+
+const cartLinks = {
+  single: {
+    Original: "https://example.com/cart?plan=single&fragrance=original",
+    Lily: "https://example.com/cart?plan=single&fragrance=lily",
+    Rose: "https://example.com/cart?plan=single&fragrance=rose"
+  },
+  double: {
+    Original: "https://example.com/cart?plan=double&fragrance=original",
+    Lily: "https://example.com/cart?plan=double&fragrance=lily",
+    Rose: "https://example.com/cart?plan=double&fragrance=rose"
+  },
+  triple: {
+    Original: "https://example.com/cart?plan=triple&fragrance=original",
+    Lily: "https://example.com/cart?plan=triple&fragrance=lily",
+    Rose: "https://example.com/cart?plan=triple&fragrance=rose"
+  }
+};
+
+function createProductImage(src, alt, loading = "lazy") {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  img.loading = loading;
+  img.decoding = "async";
+  return img;
+}
 
 function renderGallery() {
   thumbGrid.innerHTML = "";
@@ -50,12 +79,16 @@ function renderGallery() {
     const thumbBtn = document.createElement("button");
     thumbBtn.type = "button";
     thumbBtn.className = index === activeImageIndex ? "active" : "";
-    thumbBtn.innerHTML = `<img src="${src}" alt="Product thumbnail ${index + 1}">`;
+    const thumbImg = createProductImage(src, `Product thumbnail ${index + 1}`);
+    thumbBtn.appendChild(thumbImg);
     thumbBtn.addEventListener("click", () => setMainImage(index));
     thumbGrid.appendChild(thumbBtn);
 
-    const dot = document.createElement("span");
+    const dot = document.createElement("button");
+    dot.type = "button";
     dot.className = `dot ${index === activeImageIndex ? "active" : ""}`;
+    dot.setAttribute("aria-label", `Go to image ${index + 1}`);
+    dot.addEventListener("click", () => setMainImage(index));
     galleryDots.appendChild(dot);
   });
 }
@@ -103,7 +136,8 @@ function renderSingleFragrances() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `fragrance ${item.name === activeSingleFragrance.name ? "active" : ""}`;
-    button.innerHTML = `<small>${item.name}</small><img src="${item.image}" alt="${item.name} fragrance">`;
+    button.innerHTML = `<small>${item.name}</small>`;
+    button.appendChild(createProductImage(item.image, `${item.name} fragrance`));
     button.addEventListener("click", () => {
       activeSingleFragrance = item;
       monthlyBottle.src = item.image;
@@ -112,9 +146,7 @@ function renderSingleFragrances() {
     });
     fragranceList.appendChild(button);
 
-    const mini = document.createElement("img");
-    mini.src = item.image;
-    mini.alt = `${item.name} sample bottle`;
+    const mini = createProductImage(item.image, `${item.name} sample bottle`);
     freeBottles.appendChild(mini);
   });
 }
@@ -132,8 +164,8 @@ function renderDoubleOptions(container, selectedFragrance, onSelect) {
         <input type="radio" ${checked} tabindex="-1" aria-hidden="true" />
         <small>${item.name}</small>
       </div>
-      <img src="${item.image}" alt="${item.name} fragrance">
     `;
+    button.appendChild(createProductImage(item.image, `${item.name} fragrance`));
     button.addEventListener("click", () => onSelect(item));
     container.appendChild(button);
   });
@@ -144,16 +176,12 @@ function renderDoubleIncluded() {
   doubleFreeBottles.innerHTML = "";
 
   [activeDoubleFragranceOne, activeDoubleFragranceTwo].forEach((item) => {
-    const bottle = document.createElement("img");
-    bottle.src = item.image;
-    bottle.alt = `${item.name} monthly bottle`;
+    const bottle = createProductImage(item.image, `${item.name} monthly bottle`);
     doubleMonthlyBottles.appendChild(bottle);
   });
 
   fragrances.forEach((item) => {
-    const mini = document.createElement("img");
-    mini.src = item.image;
-    mini.alt = `${item.name} sample bottle`;
+    const mini = createProductImage(item.image, `${item.name} sample bottle`);
     doubleFreeBottles.appendChild(mini);
   });
 }
@@ -188,12 +216,21 @@ function updatePlanRows() {
 
 function updateCartNote() {
   const price = plans[activePlan].toFixed(2);
+  const selectedFragrance = activePlan === "double" ? activeDoubleFragranceOne.name : activeSingleFragrance.name;
+
+  addToCartLink.href = cartLinks[activePlan][selectedFragrance];
+
   if (activePlan === "single") {
-    cartNote.textContent = `Single plan, ${activeSingleFragrance.name} selected - $${price}`;
+    cartNote.textContent = `Single plan, ${selectedFragrance} selected - $${price}`;
     return;
   }
 
-  cartNote.textContent = `Double plan, ${activeDoubleFragranceOne.name} + ${activeDoubleFragranceTwo.name} selected - $${price}`;
+  if (activePlan === "double") {
+    cartNote.textContent = `Double plan, ${activeDoubleFragranceOne.name} + ${activeDoubleFragranceTwo.name} selected - $${price}`;
+    return;
+  }
+
+  cartNote.textContent = `One-time plan, ${selectedFragrance} selected - $${price}`;
 }
 
 function showToast(message) {
@@ -383,15 +420,69 @@ function setupInPageNavigation() {
 }
 
 function setupCartAction() {
-  document.getElementById("addToCart").addEventListener("click", () => {
+  if (!addToCartLink) {
+    return;
+  }
+
+  addToCartLink.addEventListener("click", () => {
     const price = plans[activePlan].toFixed(2);
     if (activePlan === "single") {
-      showToast(`${activeSingleFragrance.name} (${activePlan}) added to cart - $${price}`);
+      showToast(`${activeSingleFragrance.name} (${activePlan}) selected - $${price}`);
       return;
     }
 
-    showToast(`${activeDoubleFragranceOne.name} + ${activeDoubleFragranceTwo.name} (${activePlan}) added to cart - $${price}`);
+    if (activePlan === "double") {
+      showToast(`${activeDoubleFragranceOne.name} + ${activeDoubleFragranceTwo.name} (${activePlan}) selected - $${price}`);
+      return;
+    }
+
+    showToast(`${activeSingleFragrance.name} (${activePlan}) selected - $${price}`);
   });
+}
+
+function setupPercentageCounters() {
+  const counters = document.querySelectorAll(".percent-value");
+
+  if (!counters.length) {
+    return;
+  }
+
+  const animateCounter = (el) => {
+    const target = Number(el.dataset.target || 0);
+    const duration = 1200;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const value = Math.round(progress * target);
+      el.textContent = `${value}%`;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(animateCounter);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  counters.forEach((counter) => observer.observe(counter));
 }
 
 function setupNewsletter() {
@@ -415,6 +506,11 @@ function setupNewsletter() {
 }
 
 function setupRevealAnimation() {
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -442,4 +538,5 @@ setupInPageNavigation();
 setupCartAction();
 setupNewsletter();
 setupRevealAnimation();
+setupPercentageCounters();
 updatePlanRows();
